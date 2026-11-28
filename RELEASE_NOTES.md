@@ -1,3 +1,55 @@
+# EazyDataFix 2.1.0 Release Notes
+
+Version 2.1.0 is a packaging, documentation, and examples release. The v2
+recipe API and existing v1 convenience APIs are unchanged.
+
+The base install is now lighter: `pip install eazydatafix` no longer includes
+`matplotlib` or `reportlab`. Plotting and PDF reports use the optional
+`reports` extra. A Colab quickstart notebook and a Power BI sales example are
+included, and the PyPI listing now describes pandas, CSV/Excel cleaning,
+Power BI exports, and Indian ₹ / day-first date handling.
+
+## Install
+
+```bash
+pip install --upgrade eazydatafix==2.1.0
+```
+
+Optional extras:
+
+```bash
+pip install "eazydatafix[reports]==2.1.0"
+pip install "eazydatafix[yaml]==2.1.0"
+pip install "eazydatafix[all]==2.1.0"
+```
+
+`eazydatafix[all]` installs `reports` together with `ml`, `openai`, `parquet`,
+and `yaml`. It does not install development tools.
+
+## Packaging
+
+- `matplotlib` and `reportlab` moved from the base install to `eazydatafix[reports]`.
+- `AssessmentReport.to_pdf(...)` and Agentic EDA PNG charts raise `ImportError`
+  with that install command when the extra is missing.
+- Profiling, controlled cleaning, recipes, and the Analysis Ready, ML Ready,
+  and Power BI Ready workflows do not need the extra. HTML, JSON, Markdown,
+  CSV, and Excel assessment reports still work without it.
+- An Agentic EDA export that recommends charts does need `reports`, because
+  chart generation runs before the report files are written.
+
+## Examples and documentation
+
+- `notebooks/quickstart.ipynb` installs the package and walks through profile,
+  preview, apply, save, and replay.
+- `examples/power_bi_ready/` is a messy sales file, a saved Power BI recipe,
+  and a script that exports typed tables, a date dimension, and a change log.
+- README and PyPI metadata now emphasize pandas, CSV/Excel cleaning, Power BI
+  exports, and Indian ₹ / day-first date handling.
+
+See [MIGRATION_GUIDE.md](MIGRATION_GUIDE.md) for the 2.1 packaging note.
+
+---
+
 # EazyDataFix 2.0.0 Release Notes
 
 Version 2.0.0 adds versioned preparation recipes, explicit column conversion,
