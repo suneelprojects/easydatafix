@@ -1,7 +1,8 @@
 # EazyDataFix
 
-Reusable JSON and YAML preparation recipes with preview, approve, and replay,
-for Analysis Ready, ML Ready, and Power BI Ready data.
+Clean messy pandas DataFrames, CSV, and Excel files for analysis and Power BI —
+including Indian formats such as ₹ amounts and day-first dates — then replay
+the same rules from a saved recipe.
 
 **2.0.0** (released 19 October 2026) is the current stable release. The recipe
 API is additive. Existing `fix`, `analysis_ready`, `ml_ready`,
@@ -12,8 +13,27 @@ available for compatibility and is not the current development focus.
 [![Python versions](https://img.shields.io/pypi/pyversions/eazydatafix)](https://pypi.org/project/eazydatafix/)
 [![License](https://img.shields.io/github/license/suneelprojects/eazydatafix)](LICENSE)
 [![Monthly downloads](https://img.shields.io/pypi/dm/eazydatafix)](https://pypi.org/project/eazydatafix/)
+[![CI](https://github.com/suneelprojects/eazydatafix/actions/workflows/python.yml/badge.svg)](https://github.com/suneelprojects/eazydatafix/actions/workflows/python.yml)
 [![GitHub release](https://img.shields.io/github/v/release/suneelprojects/eazydatafix)](https://github.com/suneelprojects/eazydatafix/releases)
 [![GitHub stars](https://img.shields.io/github/stars/suneelprojects/eazydatafix?style=social)](https://github.com/suneelprojects/eazydatafix)
+
+## Features
+
+- Profile, score, and clean **CSV, Excel, JSON**, or a **pandas DataFrame**.
+  Parquet works with the optional `parquet` extra.
+- Handle **Indian-style values** you declare explicitly: strip `₹` (and other
+  currency symbols), honor thousands separators, and parse day-first dates
+  with a format such as `%d/%m/%Y`. Text identifiers like `001` stay text.
+- **Preview, approve, and replay** the same rules with a JSON or YAML
+  `PipelineRecipe`. Preview does not modify the source file.
+- Export **Analysis Ready**, **ML Ready**, or **Power BI Ready** tables plus a
+  change log. The library does not train models, and it does not create
+  Power BI `.pbix` files, visuals, measures, or dashboards.
+- Score data quality and run validity checks, including **GSTIN, PAN, Aadhaar,
+  and Indian PIN codes**.
+- Stay **deterministic by default**. Core workflows do not require an LLM.
+
+The library does not parse written Indian units such as lakh or crore.
 
 ## Try it
 
@@ -50,6 +70,9 @@ the transformation you want. `recipe.save(...)` writes JSON. YAML needs
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/suneelprojects/eazydatafix/blob/main/notebooks/quickstart.ipynb)
 
+A short walkthrough of a messy Indian sales file is on Dev.to:
+[Clean a messy Indian sales CSV for Power BI in 5 minutes with Python](https://dev.to/suneelkumarkola/clean-a-messy-indian-sales-csv-for-power-bi-in-5-minutes-with-python-54g2).
+
 The [quickstart notebook](notebooks/quickstart.ipynb) installs the package,
 profiles a small sales file, previews a recipe, applies it, and replays the
 saved recipe on a second file. The
@@ -72,7 +95,8 @@ or dashboards.
 
 Install with `pip install eazydatafix` ·
 [Documentation](https://eazydatafix.com/docs) ·
-[PyPI](https://pypi.org/project/eazydatafix/)
+[PyPI](https://pypi.org/project/eazydatafix/) ·
+[Tutorial](https://dev.to/suneelkumarkola/clean-a-messy-indian-sales-csv-for-power-bi-in-5-minutes-with-python-54g2)
 
 ## Quick start
 
@@ -333,7 +357,7 @@ flowchart LR
 - Missing-value analysis
 - Duplicate detection
 - Completeness checks
-- Validity checks
+- Validity checks, including GSTIN, PAN, Aadhaar, and Indian PIN codes
 - Consistency checks
 - Accuracy checks
 - Timeliness checks
@@ -444,6 +468,7 @@ visualisation recommendations.
 | `edf.analysis_ready_with_report(...)` | Return Analysis Ready data with scores, changes, warnings, and validation. |
 | `edf.ml_ready(...)` | Create leakage-safe train/test inputs and reusable preprocessing artifacts. |
 | `edf.powerbi_ready(...)` | Prepare validated single-table or multi-table Power BI model inputs and exports. |
+| `edf.Pipeline` / `edf.PipelineRecipe` | Preview, apply, save, and replay explicit column rules as a versioned recipe. |
 
 Detailed API documentation is maintained on the
 [documentation website](https://eazydatafix.com/docs).
@@ -454,6 +479,7 @@ Detailed API documentation is maintained on the
 - [Getting Started](https://eazydatafix.com/docs/quickstart)
 - [Documentation](https://eazydatafix.com/docs)
 - [API Reference](https://eazydatafix.com/docs/reference)
+- [Tutorial: Clean a messy Indian sales CSV for Power BI](https://dev.to/suneelkumarkola/clean-a-messy-indian-sales-csv-for-power-bi-in-5-minutes-with-python-54g2)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 - [Quickstart notebook](notebooks/quickstart.ipynb)

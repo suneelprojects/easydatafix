@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "eazydatafix"
 dynamic = ["version"]
-description = "Deterministic data transformation, quality, cleaning, and readiness workflows."
+description = "Clean messy pandas DataFrames, CSV, and Excel files for analysis and Power BI, including Indian ₹ amounts and day-first dates, with reviewable recipes."
 readme = "README.md"
 requires-python = ">=3.10"
 
@@ -22,25 +22,36 @@ keywords = [
     "data-transformation",
     "data-validation",
     "data-profiling",
+    "data-preparation",
     "pandas",
+    "csv",
+    "excel",
     "etl",
     "data-analysis",
     "business-intelligence",
+    "power-bi",
+    "powerbi",
     "machine-learning",
     "exploratory-data-analysis",
+    "python",
 ]
 
 classifiers = [
     "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
     "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
@@ -75,8 +86,9 @@ edf = "eazydatafix.cli:main"
 
 [project.urls]
 Homepage = "https://eazydatafix.com"
-Repository = "https://github.com/suneelprojects/eazydatafix"
 Documentation = "https://eazydatafix.com/docs"
+Source = "https://github.com/suneelprojects/eazydatafix"
+Repository = "https://github.com/suneelprojects/eazydatafix"
 Issues = "https://github.com/suneelprojects/eazydatafix/issues"
 Changelog = "https://github.com/suneelprojects/eazydatafix/blob/main/CHANGELOG.md"
 
