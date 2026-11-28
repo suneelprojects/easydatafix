@@ -10,7 +10,7 @@ https://semver.org/
 
 ---
 
-## [2.1.0] - Unreleased
+## [2.1.0] - 2026-11-28
 
 ### Added
 
@@ -48,8 +48,8 @@ https://semver.org/
 
 - README lead, feature list, and PyPI package metadata now emphasize pandas,
   CSV/Excel cleaning, Power BI exports, and Indian ₹ / day-first date handling.
-  The README also links the Dev.to Power BI tutorial. PyPI metadata will
-  refresh on the next release.
+  The README also links the Dev.to Power BI tutorial. This release refreshes
+  that metadata on PyPI.
 
 ---
 

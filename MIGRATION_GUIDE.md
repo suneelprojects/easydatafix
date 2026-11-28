@@ -1,6 +1,6 @@
 # EazyDataFix 2.1 packaging note
 
-This change is not on PyPI yet. It will ship as 2.1.0. Version 2.0.0 still
+Version 2.1.0 changes the base install. Version 2.0.0 still
 installs `matplotlib` and `reportlab` with the base package.
 
 From 2.1.0, `pip install eazydatafix` no longer installs those libraries.

@@ -4,10 +4,12 @@ Clean messy pandas DataFrames, CSV, and Excel files for analysis and Power BI �
 including Indian formats such as ₹ amounts and day-first dates — then replay
 the same rules from a saved recipe.
 
-**2.0.0** (released 19 October 2026) is the current stable release. The recipe
-API is additive. Existing `fix`, `analysis_ready`, `ml_ready`,
-`powerbi_ready`, EDA, and reporting calls remain supported. Agentic EDA stays
-available for compatibility and is not the current development focus.
+**2.1.0** (released 28 November 2026) is the current stable release. It keeps
+the v2 recipe API and existing `fix`, `analysis_ready`, `ml_ready`,
+`powerbi_ready`, EDA, and reporting calls. The base install no longer includes
+`matplotlib` or `reportlab`; use `pip install "eazydatafix[reports]"` for
+plotting and PDF reports. Agentic EDA stays available for compatibility and
+is not the current development focus.
 
 [![PyPI version](https://img.shields.io/pypi/v/eazydatafix)](https://pypi.org/project/eazydatafix/)
 [![Python versions](https://img.shields.io/pypi/pyversions/eazydatafix)](https://pypi.org/project/eazydatafix/)
@@ -490,9 +492,9 @@ Detailed API documentation is maintained on the
 
 ## Project status
 
-- Current stable version: v2.0.0
+- Current stable version: v2.1.0
 - Development status: Production/Stable
-- Released: 19 October 2026
+- Released: 28 November 2026
 - Python support: 3.10–3.13
 - Licence: MIT
 
@@ -514,10 +516,11 @@ release, not v2.0.0.
 - **v1.2.0 profile — Analysis Ready — Shipped in v1.4.0**
 - **v1.3.0 profile — ML Ready — Shipped in v1.4.0**
 - **v1.4.0 — Power BI Ready and transformation-first release — Shipped**
-- **v2.0.0 — Reusable, reviewable preparation recipes — Current**
+- **v2.0.0 — Reusable, reviewable preparation recipes — Shipped**
   - Explicit column rules, invalid-value policies and transformation audits.
   - Recipe-backed Analysis Ready, ML Ready and Power BI Ready workflows.
   - Preview/apply integrity checks, reusable ML inference and CLI recipe exports.
+- **v2.1.0 — Lighter install, examples, and PyPI metadata — Current**
 
 - **v1.4.1 — Reproducible packaging maintenance release**
 
