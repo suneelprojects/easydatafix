@@ -44,6 +44,13 @@ https://semver.org/
   depends on `eazydatafix` and warns on import. The publish workflow does not
   upload it.
 
+### Documentation
+
+- README lead, feature list, and PyPI package metadata now emphasize pandas,
+  CSV/Excel cleaning, Power BI exports, and Indian ₹ / day-first date handling.
+  The README also links the Dev.to Power BI tutorial. PyPI metadata will
+  refresh on the next release.
+
 ---
 
 ## [2.0.0] - 2026-10-19

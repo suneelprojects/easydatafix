@@ -53,3 +53,8 @@ Sales field types are Text for the ids, city, and channel, Date for `order_date`
 The change log records heading cleanup, the two null amounts, city renames, two quarantined dates, one removed duplicate, and the Power BI type pass. Rows that were quarantined are not in the sales table.
 
 Load the CSV or Excel files into Power BI. Check the types against `powerbi_ready_readiness.json` before you build visuals. If a source date format changes, update `date_format` and review a new preview. This recipe will not silently accept a second format.
+
+## See also
+
+- [Clean a messy Indian sales CSV for Power BI in 5 minutes with Python](https://dev.to/suneelkumarkola/clean-a-messy-indian-sales-csv-for-power-bi-in-5-minutes-with-python-54g2) on Dev.to
+- [Quickstart notebook](../../notebooks/quickstart.ipynb)
