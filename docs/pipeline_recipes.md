@@ -1,4 +1,4 @@
-# Reusable preparation recipes (v2.0.0)
+# Reusable preparation recipes (v2.0+)
 
 Install with `pip install --upgrade eazydatafix`.
 YAML recipes require `pip install "eazydatafix[yaml]"`.
@@ -113,6 +113,8 @@ values until training-only imputation.
 
 ## English number words
 
+Added in v2.2.0. Upgrade with `pip install --upgrade "eazydatafix>=2.2.0"`.
+
 Set `number_words="en"` on an `integer` or `number` column rule to accept
 English cardinal whole numbers alongside digits and configured currency text:
 
@@ -149,8 +151,8 @@ Preview/apply, change counts, before/after samples, detailed audits and recipe
 JSON/YAML replay work through the existing pipeline. Use `detailed_audit=True`
 on the recipe when every changed cell must be retained, since default samples
 are bounded. Old saved recipes omit `number_words` and keep their behaviour.
-Recipes using the new field require a package build that includes this feature;
-older package versions reject the unknown field.
+Recipes containing the new field require v2.2.0 or later; older package versions
+reject the unknown field. Saved v2.2.0 recipes include it even when disabled.
 
 Run `python examples/number_words_pipeline.py` for a synthetic CSV-style example.
 

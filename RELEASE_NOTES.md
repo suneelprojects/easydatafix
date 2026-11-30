@@ -1,3 +1,58 @@
+# EazyDataFix 2.2.0 Release Notes
+
+Released 1 December 2026.
+
+Version 2.2.0 adds opt-in English whole-number words to numeric recipe columns.
+Digits, configured currency text and written forms such as `forty thousand`
+can become the same numeric value. Known typos need explicit, reviewable mappings.
+
+## Install
+
+```bash
+pip install --upgrade eazydatafix==2.2.0
+```
+
+## Example
+
+```python
+import eazydatafix as edf
+
+rule = edf.ColumnRule(
+    dtype="integer",
+    number_words="en",
+    currency_symbols=("₹",),
+    category_mapping={"fourthy thousabd": "forty thousand"},
+    on_error="quarantine",
+)
+recipe = edf.PipelineRecipe(columns={"amount": rule}, detailed_audit=True)
+pipeline = edf.Pipeline(recipe)
+plan = pipeline.preview("amounts.csv")
+print(plan.result.report())
+# Apply only after reviewing the preview.
+result = pipeline.apply("amounts.csv", plan)
+```
+
+`40000`, `₹40,000`, `forty thousand` and the explicitly mapped `fourthy thousabd`
+become `40000`. Unknown typos retain source-value evidence and follow the
+configured reject, preserve or quarantine policy. Existing preview/apply,
+before/after audits, JSON/YAML replay and CLI workflows are reused.
+
+## Scope and compatibility
+
+- Disabled by default; existing recipe inputs and convenience APIs keep their behaviour.
+- English cardinal whole numbers, descending short-scale groups through quintillion,
+  tens-unit hyphens, British “and”, and leading minus/negative are supported.
+- Lakh/crore, decimal words, ordinals, mixed digit-word forms and fuzzy typo
+  correction are not supported. Existing integer limits and float semantics apply.
+- No new dependencies. The lighter base install from 2.1.0 is retained.
+- Recipes saved by 2.2.0 include the new field and need 2.2.0 or later to load.
+
+Run `python examples/number_words_pipeline.py` from a checkout for a synthetic demo.
+See [the recipe guide](docs/pipeline_recipes.md#english-number-words) and
+[migration notes](MIGRATION_GUIDE.md).
+
+---
+
 # EazyDataFix 2.1.0 Release Notes
 
 Version 2.1.0 is a packaging, documentation, and examples release. The v2
