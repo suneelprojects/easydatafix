@@ -36,6 +36,11 @@ is not the current development focus.
 - Stay **deterministic by default**. Core workflows do not require an LLM.
 
 The library does not parse written Indian units such as lakh or crore.
+Numeric recipe rules can opt into English whole-number words with
+`number_words="en"`, for example `forty thousand` → `40000`. Known misspellings
+need an explicit `category_mapping`; unknown text follows the declared error
+policy. See the [recipe guide](docs/pipeline_recipes.md#english-number-words)
+and [runnable example](examples/number_words_pipeline.py).
 
 ## Try it
 
