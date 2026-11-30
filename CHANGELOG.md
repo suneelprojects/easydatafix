@@ -10,7 +10,7 @@ https://semver.org/
 
 ---
 
-## [Unreleased]
+## [2.2.0] - 2026-12-01
 
 ### Added
 

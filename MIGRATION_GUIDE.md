@@ -1,3 +1,17 @@
+# EazyDataFix 2.2 number-word rules
+
+Upgrade with `pip install --upgrade eazydatafix==2.2.0`.
+Existing recipes and Python calls keep their behaviour. English number-word
+conversion is disabled unless a numeric rule declares `number_words="en"`.
+Approved spelling corrections use the existing literal `category_mapping`.
+
+Recipes saved by 2.2.0 include the new `number_words` field, even when disabled,
+and must be loaded with 2.2.0 or later. Existing 2.0/2.1 recipes load in 2.2.0
+without changes. See [the recipe guide](docs/pipeline_recipes.md#english-number-words)
+for syntax and conversion failure policies.
+
+---
+
 # EazyDataFix 2.1 packaging note
 
 Version 2.1.0 changes the base install. Version 2.0.0 still

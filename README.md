@@ -4,9 +4,10 @@ Clean messy pandas DataFrames, CSV, and Excel files for analysis and Power BI �
 including Indian formats such as ₹ amounts and day-first dates — then replay
 the same rules from a saved recipe.
 
-**2.1.0** (released 28 November 2026) is the current stable release. It keeps
-the v2 recipe API and existing `fix`, `analysis_ready`, `ml_ready`,
-`powerbi_ready`, EDA, and reporting calls. The base install no longer includes
+**2.2.0** (released 1 December 2026) is the current stable release. Numeric
+recipes can opt into English whole-number words and use explicit mappings for
+approved typos. It keeps the v2 recipe API and existing `fix`, `analysis_ready`,
+`ml_ready`, `powerbi_ready`, EDA, and reporting calls. The base install does not include
 `matplotlib` or `reportlab`; use `pip install "eazydatafix[reports]"` for
 plotting and PDF reports. Agentic EDA stays available for compatibility and
 is not the current development focus.
@@ -497,9 +498,9 @@ Detailed API documentation is maintained on the
 
 ## Project status
 
-- Current stable version: v2.1.0
+- Current stable version: v2.2.0
 - Development status: Production/Stable
-- Released: 28 November 2026
+- Released: 1 December 2026
 - Python support: 3.10–3.13
 - Licence: MIT
 
@@ -525,7 +526,8 @@ release, not v2.0.0.
   - Explicit column rules, invalid-value policies and transformation audits.
   - Recipe-backed Analysis Ready, ML Ready and Power BI Ready workflows.
   - Preview/apply integrity checks, reusable ML inference and CLI recipe exports.
-- **v2.1.0 — Lighter install, examples, and PyPI metadata — Current**
+- **v2.1.0 — Lighter install, examples, and PyPI metadata — Shipped**
+- **v2.2.0 — Opt-in English number words and explicit typo mappings — Current**
 
 - **v1.4.1 — Reproducible packaging maintenance release**
 
