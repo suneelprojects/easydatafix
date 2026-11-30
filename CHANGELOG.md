@@ -10,6 +10,15 @@ https://semver.org/
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Opt-in `ColumnRule(number_words="en")` for English cardinal whole numbers
+  in numeric recipe columns, composing with existing currency rules and literal
+  mappings for explicitly approved misspellings. Unknown or malformed phrases
+  use existing conversion failure policies and evidence. No new dependencies.
+
 ## [2.1.0] - 2026-11-28
 
 ### Added

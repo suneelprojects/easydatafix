@@ -6,6 +6,7 @@ from decimal import Decimal, InvalidOperation
 import numpy as np
 import pandas as pd
 
+from eazydatafix.pipeline.number_words import parse_english_integer
 from eazydatafix.pipeline.recipe import ColumnRule
 
 
@@ -86,6 +87,19 @@ class ExplicitConverter:
                 normalized = (
                     normalized.str.removeprefix(symbol).str.removesuffix(symbol).str.strip()
                 )
+            if rule.number_words == "en":
+                # Parse words before separator removal so malformed punctuation is
+                # never erased into an apparently valid phrase. Existing literal
+                # category mappings provide reviewable, caller-approved aliases.
+                def normalize_words(token: object) -> object:
+                    if pd.isna(token):
+                        return token
+                    suffix = "%" if rule.percentage and token.endswith("%") else ""
+                    phrase = token[:-1].strip() if suffix else token
+                    number = parse_english_integer(phrase)
+                    return str(number) + suffix if number is not None else token
+
+                normalized = normalized.map(normalize_words).astype("string")
             if rule.thousands_separator:
                 normalized = normalized.str.replace(rule.thousands_separator, "", regex=False)
             if rule.decimal_separator != ".":

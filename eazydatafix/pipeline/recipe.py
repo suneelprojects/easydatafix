@@ -84,6 +84,7 @@ class ColumnRule:
     category_mapping: dict[str, str] = field(default_factory=dict)
     missing_markers: tuple[str, ...] = ()
     fill_value: str | float | int | bool | None = None
+    number_words: str | None = None
 
     def __post_init__(self) -> None:
         """Reject ambiguous type rules and mappings that cannot be replayed idempotently."""
@@ -131,6 +132,11 @@ class ColumnRule:
             raise ValueError("fill_value must be finite.")
         if self.percentage and self.dtype != "number":
             raise ValueError("percentage requires dtype='number'.")
+        if self.number_words is not None:
+            if self.number_words != "en":
+                raise ValueError("number_words must be None or 'en'.")
+            if self.dtype not in {"integer", "number"}:
+                raise ValueError("number_words requires dtype='integer' or 'number'.")
 
 
 def _safe_fix() -> FixConfig:

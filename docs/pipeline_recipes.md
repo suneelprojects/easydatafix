@@ -111,6 +111,49 @@ Category mappings must not contain chains or cycles. Constant fill values are
 literal scalars and are available for analysis/BI recipes. ML recipes keep missing
 values until training-only imputation.
 
+## English number words
+
+Set `number_words="en"` on an `integer` or `number` column rule to accept
+English cardinal whole numbers alongside digits and configured currency text:
+
+```python
+amount_rule = edf.ColumnRule(
+    dtype="integer",
+    number_words="en",
+    currency_symbols=("₹",),
+    category_mapping={"fourthy thousabd": "forty thousand"},
+    on_error="quarantine",
+)
+```
+
+With this rule, `40000`, `₹40,000`, `forty thousand` and the explicitly mapped
+`fourthy thousabd` all become `40000`. The mapping is a caller-approved rule;
+it is not an inferred spelling correction. Existing literal mappings run first
+and remain case-sensitive. Word parsing itself ignores case and surrounding or
+repeated whitespace, accepts `twenty-one`, `one hundred and five`,
+`one thousand and one`, and a leading `minus` or `negative`.
+
+The grammar supports descending short-scale groups from thousand through
+quintillion, with each group between one and nine hundred ninety-nine. It does
+not support lakh/crore, ordinal or decimal words, mixed forms such as `40 thousand`,
+free-form text, or fuzzy spelling correction. `one two` and `one thousand million`
+are invalid. Integer overflow still follows the existing nullable `Int64` rule;
+`number` still uses floating-point storage. A configured percentage rule also
+accepts `twenty-five%` as `0.25`.
+
+Parsing is **disabled by default**. Unrecognised words and unmapped typos use
+the same `on_error` policy as other invalid numeric values. `reject` and
+`preserve` retain the entire source column; `quarantine` excludes invalid rows
+and retains their original values separately. Nothing silently becomes zero.
+Preview/apply, change counts, before/after samples, detailed audits and recipe
+JSON/YAML replay work through the existing pipeline. Use `detailed_audit=True`
+on the recipe when every changed cell must be retained, since default samples
+are bounded. Old saved recipes omit `number_words` and keep their behaviour.
+Recipes using the new field require a package build that includes this feature;
+older package versions reject the unknown field.
+
+Run `python examples/number_words_pipeline.py` for a synthetic CSV-style example.
+
 ## Conversion failure policies
 
 | `on_error` | Behaviour |
